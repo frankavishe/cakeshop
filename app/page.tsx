@@ -1,33 +1,9 @@
 import Image from "next/image"
 import MetroHero from "@/components/ui/scroll-locked-video-hero"
 import { Button } from "@/components/ui/button"
-
-const MENU = [
-  {
-    name: "Brown Butter Chocolate Layer",
-    desc: "Dark chocolate sponge, brown-butter ganache, sea salt.",
-    price: "$62",
-    img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    name: "Strawberry Rose Naked Cake",
-    desc: "Vanilla bean sponge, mascarpone, seasonal strawberries.",
-    price: "$68",
-    img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    name: "Citrus Olive Oil Cake",
-    desc: "Blood orange, Sicilian olive oil, honey glaze.",
-    price: "$54",
-    img: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    name: "Morning Pastry Box",
-    desc: "Croissants, kouign-amann, seasonal fruit danishes.",
-    price: "$38",
-    img: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?q=80&w=1200&auto=format&fit=crop",
-  },
-]
+import { AddToCartButton } from "@/components/cart/add-to-cart-button"
+import { PRODUCTS } from "@/data/products"
+import { formatPrice } from "@/lib/utils"
 
 const GALLERY = [
   "https://images.unsplash.com/photo-1524351199678-941a58a3df50?q=80&w=900&auto=format&fit=crop",
@@ -40,17 +16,12 @@ export default function Home() {
   return (
     <main>
       {/* ── Hero ───────────────────────────────────────────── */}
-      <div className="relative">
-        <MetroHero
-          title="THE OVENS OPEN"
-          tagline="Small-batch cakes, baked fresh every morning."
-          scrollHint="SCROLL"
-          signature={false}
-        />
-        <div className="pointer-events-none absolute left-6 top-6 z-10 font-display text-lg font-semibold tracking-wide text-white/90 sm:left-10 sm:top-8">
-          Cakeshop
-        </div>
-      </div>
+      <MetroHero
+        title="THE OVENS OPEN"
+        tagline="Small-batch cakes, baked fresh every morning."
+        scrollHint="SCROLL"
+        signature={false}
+      />
 
       {/* ── Intro ──────────────────────────────────────────── */}
       <section className="border-b border-border bg-background py-24 sm:py-32">
@@ -98,9 +69,9 @@ export default function Home() {
           </div>
 
           <div className="mt-16 grid gap-8 sm:grid-cols-2">
-            {MENU.map((item) => (
+            {PRODUCTS.map((item) => (
               <article
-                key={item.name}
+                key={item.id}
                 className="group overflow-hidden rounded-2xl border border-border bg-card"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -120,9 +91,14 @@ export default function Home() {
                     <p className="mt-1 text-sm text-muted-foreground">
                       {item.desc}
                     </p>
+                    <AddToCartButton
+                      product={item}
+                      size="sm"
+                      className="mt-4"
+                    />
                   </div>
                   <span className="shrink-0 font-display text-lg font-semibold text-primary">
-                    {item.price}
+                    {formatPrice(item.price)}
                   </span>
                 </div>
               </article>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
 import { Inter, Playfair_Display } from "next/font/google"
 import "./globals.css"
+import { CartProvider } from "@/context/cart-context"
+import Navbar from "@/components/nav/navbar"
+import { CartDrawer } from "@/components/cart/cart-drawer"
 
 const sans = Inter({
   subsets: ["latin"],
@@ -27,7 +30,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <CartProvider>
+          <Navbar />
+          {children}
+          <CartDrawer />
+        </CartProvider>
+      </body>
     </html>
   )
 }
